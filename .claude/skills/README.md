@@ -17,3 +17,17 @@
 
 ## 原典からの変更点
 - video-lens/SKILL.md: スクリプト探索パスに `./.claude` を追加（原典はホーム配下のみ探索するため、このリポジトリ内に置いた場合に動かない）。
+
+# 有効化プラグイン（.claude/settings.json）
+
+追加日: 2026-12-14。リポジトリを開いてフォルダを信頼すると、Claude Codeがインストールを促す（または自動で入る）設定。
+
+| プラグイン | マーケットプレイス | 用途 |
+|---|---|---|
+| playwright | claude-plugins-official（作者: Microsoft） | ブラウザ操作・スクリーンショット。起動時に `npx @playwright/mcp@latest` を実行（Node.js必須） |
+| document-skills | anthropic-agent-skills（anthropics/skills） | Word / Excel / PowerPoint / PDF の作成・編集 |
+| skill-creator | claude-plugins-official | スキルの作成・改良・評価 |
+| claude-code-setup | claude-plugins-official | プロジェクトを読み取り、合う自動化を提案（読み取り専用） |
+| frontend-design | claude-plugins-official | AIっぽくないWeb画面のデザイン |
+
+確認: 隔離した環境で5つとも `claude plugin install ... --scope project` が成功することを確認済み。
